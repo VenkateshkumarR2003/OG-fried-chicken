@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Ending - OG Fried Chicken</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color:  #f53b57;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      z-index: 10;
+    }
+    .back-button:hover {
+      background-color:  #f53b57;
+    }
+    .hero {
+      position: relative;
+      height: 60vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("../Spicy_Chicken/images/deserts.jpg") center / cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInUp 2s ease;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero h1 {
+      position: relative;
+      color: #fff;
+      font-size: 3rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 40px;
+      border-radius: 15px;
+      text-shadow: 2px 2px 8px #000;
+      backdrop-filter: blur(3px);
+    }
+    .container {
+      padding: 50px 10%;
+      animation: slideUp 1.5s ease;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color:  #f53b57;
+      margin-bottom: 40px;
+    }
+    .starters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .starter-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .starter-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .starter-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .starter-content {
+      padding: 20px;
+    }
+    .starter-content h3 {
+      margin-bottom: 10px;
+      color:  #f53b57;
+    }
+    .starter-content p {
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<a href="./index.html">
+  <button class="back-button" onclick="history.back()">← Back</button>
+</a>
+  <section class="hero">
+    <h1>Sweet Happy Endings</h1>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">OG Fried Chicken Desserts</h2>
+    <div class="starters-grid">
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Hppy ending/Chocolate Lava Cake.jpg" alt="Chocolate Lava Cake">
+        <div class="starter-content">
+          <h3>Chocolate Lava Cake</h3>
+          <p>Warm, gooey chocolate cake with a molten center. Served with vanilla ice cream.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Hppy ending/Sundae Supreme.jpg" alt="OG Sundae Supreme">
+        <div class="starter-content">
+          <h3>OG Sundae Supreme</h3>
+          <p>Creamy vanilla ice cream topped with fudge, caramel, nuts, and whipped cream.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Hppy ending/Classic Cheesecake.jpg" alt="Classic Cheesecake">
+        <div class="starter-content">
+          <h3>Classic Cheesecake</h3>
+          <p>Rich and smooth cheesecake on a graham cracker crust, topped with berries.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Hppy ending/Waffle & Ice Cream.jpg" alt="Waffle & Ice Cream">
+        <div class="starter-content">
+          <h3>Waffle & Ice Cream</h3>
+          <p>Golden waffle paired with your favorite ice cream scoop and chocolate drizzle.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Hppy ending/Strawberry Milkshake.jpg" alt="Strawberry Milkshake">
+        <div class="starter-content">
+          <h3>Strawberry Milkshake</h3>
+          <p>Refreshing blend of real strawberries, milk, and ice cream topped with whipped cream.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Hppy ending/Oreo Sundae Cup.jpg" alt="Oreo Sundae Cup">
+        <div class="starter-content">
+          <h3>Oreo Sundae Cup</h3>
+          <p>Crunchy Oreo bits layered with soft serve and fudge in a handy takeaway cup.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 OG Fried Chicken. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

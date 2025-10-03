@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Main Dishes - OG Fried Chicken</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color:  #f53b57;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      z-index: 10;
+    }
+    .back-button:hover {
+      background-color:  #f53b57;
+    }
+    .hero {
+      position: relative;
+      height: 60vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("../Spicy_Chicken/images/banner-2.jpg") center / cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInUp 2s ease;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero h1 {
+      position: relative;
+      color: #fff;
+      font-size: 3rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 40px;
+      border-radius: 15px;
+      text-shadow: 2px 2px 8px #000;
+      backdrop-filter: blur(3px);
+    }
+    .container {
+      padding: 50px 10%;
+      animation: slideUp 1.5s ease;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color:  #f53b57;
+      margin-bottom: 40px;
+    }
+    .starters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .starter-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .starter-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .starter-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .starter-content {
+      padding: 20px;
+    }
+    .starter-content h3 {
+      margin-bottom: 10px;
+      color:  #f53b57;
+    }
+    .starter-content p {
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<a href="./index.html">
+  <button class="back-button" onclick="history.back()">← Back</button>
+</a>
+  <section class="hero">
+    <h1>Feast on Flavor</h1>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">OG Fried Chicken Mains</h2>
+    <div class="starters-grid">
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Chicken Bucket.jpg" alt="OG Fried Chicken Bucket">
+        <div class="starter-content">
+          <h3>OG Chicken Bucket</h3>
+          <p>A classic bucket filled with our signature fried chicken – crispy, juicy, and bold.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Zinger Burger.jpg" alt="Chicken Zinger Burger">
+        <div class="starter-content">
+          <h3>Zinger Burger</h3>
+          <p>Spicy fried chicken fillet stacked in a bun with lettuce, mayo, and crunchy pickles.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Grilled Chicken Plate.jpg" alt="Grilled Chicken Plate">
+        <div class="starter-content">
+          <h3>Grilled Chicken Plate</h3>
+          <p>Succulent grilled chicken served with seasoned rice and fresh steamed veggies.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Chicken & Waffles.jpg" alt="Chicken & Waffles">
+        <div class="starter-content">
+          <h3>Chicken & Waffles</h3>
+          <p>Golden fried chicken atop fluffy waffles, drizzled with maple syrup for sweet heat.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Chicken Bowl.jpg" alt="OG Chicken Rice Bowl">
+        <div class="starter-content">
+          <h3>OG Chicken Bowl</h3>
+          <p>Hearty rice bowl topped with crispy chicken, sauces, and crunchy slaw.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Spicy Chicken Pasta.jpg" alt="Spicy Chicken Pasta">
+        <div class="starter-content">
+          <h3>Spicy Chicken Pasta</h3>
+          <p>Penne tossed in creamy sauce with grilled chicken and a kick of chili heat.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Chicken Wrap.jpg" alt="OG Chicken Wrap">
+        <div class="starter-content">
+          <h3>OG Chicken Wrap</h3>
+          <p>Grilled or crispy chicken rolled in a warm tortilla with greens and tangy sauce.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/images/Main dish/Southern Chicken Meal.jpg" alt="Southern Chicken Meal">
+        <div class="starter-content">
+          <h3>Southern Chicken Meal</h3>
+          <p>A full plate with fried chicken, mashed potatoes, gravy, and buttered corn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 OG Fried Chicken. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

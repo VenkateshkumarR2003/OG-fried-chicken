@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Starters - OG Fried Chicken</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      line-height: 1.6;
+    }
+    .back-button {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color:  #f53b57;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      z-index: 10;
+    }
+    .back-button:hover {
+      background-color:  #f53b57;
+    }
+    .hero {
+      position: relative;
+      height: 60vh;
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url("../Spicy_Chicken/images/starter\ bg.jpg") center / cover no-repeat fixed;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeInUp 2s ease;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .hero h1 {
+      position: relative;
+      color: #fff;
+      font-size: 3rem;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 40px;
+      border-radius: 15px;
+      text-shadow: 2px 2px 8px #000;
+      backdrop-filter: blur(3px);
+    }
+    .container {
+      padding: 50px 10%;
+      animation: slideUp 1.5s ease;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      color:  #f53b57;
+      margin-bottom: 40px;
+    }
+    .starters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .starter-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .starter-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+    .starter-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .starter-content {
+      padding: 20px;
+    }
+    .starter-content h3 {
+      margin-bottom: 10px;
+      color:  #f53b57;
+    }
+    .starter-content p {
+      font-size: 0.95rem;
+    }
+    footer {
+      text-align: center;
+      background: #111;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<a href="./index.html">
+  <button class="back-button" onclick="history.back()">← Back</button>
+</a>
+  <section class="hero">
+    <h1>Start With Flavor</h1>
+  </section>
+
+  <section class="container">
+    <h2 class="section-title">OG Fried Chicken Starters</h2>
+    <div class="starters-grid">
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Chicken Bites.jpg" alt="Spicy Chicken Bites">
+        <div class="starter-content">
+          <h3>Spicy Chicken Bites</h3>
+          <p>Juicy chicken bites tossed in our signature fiery OG sauce for a flavor explosion.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Chicken Wings.jpg" alt="OG Chicken Wings">
+        <div class="starter-content">
+          <h3>OG Chicken Wings</h3>
+          <p>Classic wings marinated and fried to perfection, served with your choice of dip.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Popcorn Chicken.jpg" alt="Popcorn Chicken">
+        <div class="starter-content">
+          <h3>Popcorn Chicken</h3>
+          <p>Mini bites of golden chicken, crispy outside and tender inside. Perfectly poppable!</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Loaded Chicken Nachos.jpg" alt="Loaded Chicken Nachos">
+        <div class="starter-content">
+          <h3>Loaded Chicken Nachos</h3>
+          <p>Nachos stacked high with grilled chicken, jalapeños, cheese, salsa, and spicy ranch.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Golden Tenders chicken.jpg" alt="Golden Tenders">
+        <div class="starter-content">
+          <h3>Golden Tenders</h3>
+          <p>Hand-breaded chicken tenders fried to golden perfection, served with dipping sauce.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Hot & Crispy Drumsticks.jpg" alt="Hot & Crispy Drumsticks">
+        <div class="starter-content">
+          <h3>Hot & Crispy Drumsticks</h3>
+          <p>Drumsticks with our signature OG spice blend, crunchy outside, juicy inside.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Cheesy Chicken Bombs.jpg" alt="Cheesy Chicken Bombs">
+        <div class="starter-content">
+          <h3>Cheesy Chicken Bombs</h3>
+          <p>Stuffed with melted cheese and crispy chicken — a gooey delight in every bite.</p>
+        </div>
+      </div>
+      <div class="starter-card">
+        <img src="../Spicy_Chicken/starters/Garlic Herb Skewers.jpg" alt="Garlic Herb Chicken Skewers">
+        <div class="starter-content">
+          <h3>Garlic Herb Skewers</h3>
+          <p>Grilled chicken skewers marinated in garlic and herbs, served with creamy dip.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 OG Fried Chicken. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

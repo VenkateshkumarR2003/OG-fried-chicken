@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hotel Slot Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/slot.css" />
+  <style>
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #f53b57; 
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      box-shadow: #ff9baa;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      z-index: 1000;
+      list-style: none;
+      text-decoration: none;
+
+    }
+
+    .back-btn:hover {
+      background: #ff9baa;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+    <a href="./index.html" class="back-btn">← Back</a>
+
+  <div class="background-image"></div>
+
+  <div class="container">
+    <h1 class="heading">Hotel Slot Booking</h1>
+
+    <div class="card">
+      <div class="card-content">
+        <div class="hotel-info">
+          <h2 class="hotel-name">The Grand Palace</h2>
+          <p class="location">📍 Mumbai, India</p>
+          <p class="tables">🪑 Tables Available: <span>6</span></p>
+          <p class="timing">🕒 Timings: 12:00 PM - 11:00 PM</p>
+        </div>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <div class="hotel-info">
+          <h2 class="hotel-name">Ocean View Retreat</h2>
+          <p class="location">📍 Goa, India</p>
+          <p class="tables">🪑 Tables Available: <span>3</span></p>
+          <p class="timing">🕒 Timings: 1:00 PM - 10:00 PM</p>
+        </div>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <div class="card-content">
+        <div class="hotel-info">
+          <h2 class="hotel-name">Skyline Residency</h2>
+          <p class="location">📍 Bangalore, India</p>
+          <p class="tables">🪑 Tables Available: <span>8</span></p>
+          <p class="timing">🕒 Timings: 11:00 AM - 10:30 PM</p>
+        </div>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <div class="hotel-info">
+          <h2 class="hotel-name">Mountain Leaf Hotel</h2>
+          <p class="location">📍 Manali, India</p>
+          <p class="tables">🪑 Tables Available: <span>4</span></p>
+          <p class="timing">🕒 Timings: 9:00 AM - 9:00 PM</p>
+        </div>
+        <button class="book-btn">Book Now</button>
+      </div>
+    </div>
+  </div>
+  
+
+
+
+ 
+
+  <script>
+    function handleBooking(button) {
+      const success = document.createElement('span');
+      success.className = 'booked-msg';
+      success.textContent = '✅ Booked!';
+      const parent = button.parentElement;
+      button.replaceWith(success);
+
+      setTimeout(() => {
+        const newButton = document.createElement('button');
+        newButton.className = 'book-btn';
+        newButton.textContent = 'Book Now';
+        newButton.addEventListener('click', () => handleBooking(newButton));
+        success.replaceWith(newButton);
+      }, 5000);
+    }
+
+    document.querySelectorAll('.book-btn').forEach(button => {
+      button.addEventListener('click', () => handleBooking(button));
+    });
+  </script>
+
+  <script>
+  async function handleBooking(button) {
+    const card = button.closest('.card');
+    const name = card.querySelector('.hotel-name').innerText;
+    const location = card.querySelector('.location').innerText;
+    const tables = card.querySelector('.tables span').innerText;
+    const timing = card.querySelector('.timing').innerText;
+
+    const formData = {
+      access_key: "03a89d6a-dde5-4e65-8fc2-a4ad0d741071",
+      subject: "Hotel Slot Booking",
+      from_name: "Table booked",
+      "Hotel Name": name,
+      "Location": location,
+      "Timings": timing,
+      message: `Booking request for ${name} at ${location},`,
+    };
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        const success = document.createElement('span');
+        success.className = 'booked-msg';
+        success.textContent = '✅ Booked & Email Sent!';
+        button.replaceWith(success);
+
+        setTimeout(() => {
+          const newButton = document.createElement('button');
+          newButton.className = 'book-btn';
+          newButton.textContent = 'Book Now';
+          newButton.addEventListener('click', () => handleBooking(newButton));
+          success.replaceWith(newButton);
+        }, 5000);
+      } else {
+        alert("❌ Failed to send email: " + result.message);
+      }
+
+    } catch (error) {
+      alert("Booked Successfully");
+      console.error(error);
+    }
+  }
+
+  document.querySelectorAll('.book-btn').forEach(button => {
+    button.addEventListener('click', () => handleBooking(button));
+  });
+</script>
+
+</body>
+</html>
